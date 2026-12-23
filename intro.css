@@ -1,0 +1,37 @@
+/* Logo intro: guides, wireframe, sketch, metal, paint, then it lands in the header (script in index.html) */
+.intro { display: none; }
+.intro-on .intro { position: fixed; inset: 0; z-index: var(--z-modal); display: grid; place-items: center; overflow: clip; }
+.intro-on .top a img { visibility: hidden; }
+.sheet { position: absolute; inset: 0; background: var(--color-paper); }
+.build { position: relative; width: min(66vw, 680px); overflow: visible; transform-origin: 0 0; will-change: transform; fill-rule: evenodd; clip-rule: evenodd; }
+.skip-intro { position: absolute; right: var(--gutter); bottom: var(--space-xl); }
+.build path { stroke-linecap: round; }
+
+.guides, .wire, .hatch { fill: none; }
+.guides path, .wire path, .hatch path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.guides { stroke: var(--color-accent); stroke-width: 1.5; opacity: .5; animation: go-out 500ms 3s var(--ease-in-out) forwards; }
+.guides path { animation: draw 700ms calc(var(--i) * 45ms) var(--ease-in-out) forwards; }
+.wire { stroke: var(--color-ink); stroke-width: 3; animation: go-out 400ms 3.7s forwards; }
+.wire path { animation: draw var(--t) var(--d) var(--ease-in-out) forwards; }
+.nodes { fill: var(--color-paper); stroke: var(--color-accent); stroke-width: 2.5; animation: go-out 300ms 2.5s forwards; }
+.nodes rect { opacity: 0; animation: come-in 120ms var(--d) forwards; }
+.hatch { stroke: var(--color-muted); stroke-width: 7; }
+.hatch path { animation: draw 380ms calc(2s + var(--i) * 13ms) var(--ease-out) forwards; }
+
+.lo { stop-color: var(--metal-lo); } .hi { stop-color: var(--metal-hi); }
+.metal { fill: url(#metal); clip-path: inset(100% -2% -2% -2%); animation: rise 700ms 2.9s var(--ease-in-out) forwards; }
+.paint { fill: var(--color-ink); clip-path: inset(-2% 100% -2% -2%); animation: spray 650ms 3.6s var(--ease-in-out) forwards; }
+.clear { stop-color: var(--color-accent); stop-opacity: 0; } .glow { stop-color: var(--color-accent); }
+.shine { fill: url(#shine); transform: skewX(-18deg); animation: pass 750ms 4s var(--ease-in-out) forwards; }
+
+.built .paint { animation: none; clip-path: none; }
+.built .guides, .built .wire, .built .nodes, .built .hatch, .built .metal, .built .shine, .built .skip-intro { display: none; }
+
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes come-in { to { opacity: 1; } }
+@keyframes go-out { to { opacity: 0; } }
+@keyframes rise { to { clip-path: inset(-2%); } }
+@keyframes spray { to { clip-path: inset(-2%); } }
+@keyframes pass { to { transform: translateX(1900px) skewX(-18deg); } }
+@media (max-width: 40rem) { .build { width: 76vw; } .wire { stroke-width: 5; } .guides { stroke-width: 3; } .nodes { stroke-width: 4; } .skip-intro { bottom: var(--space-lg); } }
+@media (prefers-reduced-motion: reduce) { .intro-on .intro { display: none; } .intro-on .top a img { visibility: visible; } }
